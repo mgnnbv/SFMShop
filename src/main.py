@@ -14,66 +14,44 @@
 # print(email_subject)
 
 # # Практика: Задание 1 - Форматирование имен пользователей
+
 # raw_name_1 = "ИВАН"
 # raw_name_2 = "мария"
 # raw_name_3 = "пЕТР"
 
-# formatted_name_1 = raw_name_1.capitalize()
-# formatted_name_2 = raw_name_2.capitalize()
-# formatted_name_3 = raw_name_3.capitalize()
-
-# print(formatted_name_1)
-# print(formatted_name_2)
-# print(formatted_name_3)
+# print(raw_name_1.capitalize())
+# print(raw_name_2.capitalize())
+# print(raw_name_3.capitalize())
 
 # # Практика: Задание 2 - Форматирование цены
+
 # price = "1999"
 
-# price_prefix = "от"
-# currency = "руб."
+# print(f'от {price} руб')
 
-# formatted_price = price_prefix + " " + price + " " + currency
-# print(formatted_price)
 
 # # Практика: Задание 3 - Нормализация логина и проверка начала строки
+
 # raw_login = "  Логин: IvanPetrov  "
+# login = raw_login.strip().split()
 
-# username = raw_login.strip().replace("Логин: ", "").lower()
-# has_admin_prefix = username.startswith("admin")
+# print(f'Имя пользователя: {login[1]}')
+# print(f'Логин начинается с admin: {login[1].startswith('admin')}')
 
-# print("Имя пользователя:", username)
-# print("Логин начинается с admin:", has_admin_prefix)
+
 
 # # ==================
 # # УРОК 2: ЧИСЛА (INT, FLOAT)
 # # ==================
 
-# # Решение задачи от тимлида - Конвертация валют
-# exchange_rate = 75.5  # Курс валюты
-
-# product_1_price_usd = 29.99
-# product_2_price_usd = 49.99
-# product_3_price_usd = 99.99
-
-# # Конвертируем в рубли и округляем
-# product_1_price_rub = round(product_1_price_usd * exchange_rate, 2)
-# product_2_price_rub = round(product_2_price_usd * exchange_rate, 2)
-# product_3_price_rub = round(product_3_price_usd * exchange_rate, 2)
-
-# print(product_1_price_rub)  # 2264.24
-# print(product_2_price_rub)  # 3774.25
-# print(product_3_price_rub)  # 7549.24
 
 # # Практика: Задание 1 - Расчет итоговой стоимости заказа
 # price_per_item = 1500.0
 # quantity = 3
-# discount = 0.1  # 10% скидка
+# discount = 0.1
 
-# # Расчет итоговой стоимости
-# final_price = price_per_item * quantity * (1 - discount)
-# final_price_rounded = round(final_price, 2)
+# print(round(price_per_item * quantity * (1 - discount), 2))
 
-# print(final_price_rounded)
 
 # # Практика: Задание 2 - Сдача и купюры
 # paid = 5000  # сколько дал покупатель
@@ -89,60 +67,29 @@
 # # УРОК 3: УСЛОВНЫЕ ОПЕРАТОРЫ
 # # ==================
 
-# # Решение задачи от тимлида - Проверка условий заказа
-# user_age = 20
-# product_quantity = 5
+# Практика: Задание 1 - Определение размера скидки
 
-# # Проверяем оба условия через and
-# if user_age >= 18 and product_quantity > 0:
-#     print("Заказ можно оформить")
-# else:
-#     # Определяем причину отказа
-#     if user_age < 18:
-#         print("Заказ нельзя оформить: пользователь несовершеннолетний")
-#     if product_quantity <= 0:
-#         print("Заказ нельзя оформить: товара нет на складе")
+# def order_create(price, quauntity, discount):
+#     print(f'Исходная сумма: {price * quauntity:.1f} руб.')
+#     print(f'Размер скидки: {round((quauntity * price) - (price * (1 - discount) * quauntity), 2)} руб.')
+#     print(f'Итоговая стоимость: {round(price * (1 - discount) * quauntity, 2)} руб.')
 
-# # Практика: Задание 1 - Определение размера скидки
-# order_total = 6000
 
-# if order_total > 10000:
-#     discount_rate = 0.15  # 15%
-# elif order_total > 5000:
-#     discount_rate = 0.10  # 10%
-# else:
-#     discount_rate = 0.05  # 5%
+# order_1_price = 2000.0
+# order_1_quantity = 2
+# order_1_discount = 0.15
 
-# print("Размер скидки: " + str(discount_rate * 100) + "%")
+# order_2_price = 3000.0
+# order_2_quantity = 1
+# order_2_discount = 0.0
 
-# # Практика: Задание 2 - Доступ пользователя
-# user_age = 17
-# user_balance = 500
-# order_total = 1000
-# requested_qty = 3
-# in_stock = 5
+# order_3_price = 5000.0
+# order_3_quantity = 3
+# order_3_discount = 0.2
 
-# if user_age < 18:
-#     print("Отказ: пользователь несовершеннолетний")
-# elif user_balance < order_total:
-#     print("Отказ: недостаточно средств")
-# elif requested_qty > in_stock:
-#     print("Отказ: товара недостаточно на складе")
-# else:
-#     print("Заказ можно оформить")
-
-# # Практика: Задание 3 - Расчёт стоимости доставки
-# order_total = 3500
-# city = "Казань"
-
-# if order_total > 5000:
-#     delivery_cost = 0
-# elif city == "Москва" or city == "Санкт-Петербург":
-#     delivery_cost = 300
-# else:
-#     delivery_cost = 500
-
-# print("Стоимость доставки: " + str(delivery_cost) + " руб.")
+# order_create(order_1_price, order_1_quantity, order_1_discount)
+# order_create(order_2_price, order_2_quantity, order_2_discount)
+# order_create(order_3_price, order_3_quantity, order_3_discount)
 
 
 # # ==================
@@ -657,34 +604,34 @@
 # ==================
 
 # Используем общие классы проекта при обоих способах запуска файла.
-if __package__:
-    from .models.exceptions import SFMShopException, InsufficientStockError
-    from .models.product import Product
-else:
-    from models.exceptions import SFMShopException, InsufficientStockError
-    from models.product import Product
+# if __package__:
+#     from .models.exceptions import SFMShopException, InsufficientStockError
+#     from .models.product import Product
+# else:
+#     from models.exceptions import SFMShopException, InsufficientStockError
+#     from models.product import Product
 
 
-def process_order(product, amount):
-    try:
-        product.sell(amount)
-    except InsufficientStockError as error:
-        print(f"Ошибка склада: {error}")
-    except SFMShopException as error:
-        print(f"Ошибка SFMShop: {error}")
-    else:
-        print(
-            f"Заказ: {product.name}, {amount} шт., "
-            f"сумма: {product.price * amount} руб. "
-            f"Остаток: {product.quantity} шт."
-        )
+# def process_order(product, amount):
+#     try:
+#         product.sell(amount)
+#     except InsufficientStockError as error:
+#         print(f"Ошибка склада: {error}")
+#     except SFMShopException as error:
+#         print(f"Ошибка SFMShop: {error}")
+#     else:
+#         print(
+#             f"Заказ: {product.name}, {amount} шт., "
+#             f"сумма: {product.price * amount} руб. "
+#             f"Остаток: {product.quantity} шт."
+#         )
 
 
-def main():
-    laptop = Product("Ноутбук", 50000, 10)
-    for amount in (3, 100, -5, 7):
-        process_order(laptop, amount)
+# def main():
+#     laptop = Product("Ноутбук", 50000, 10)
+#     for amount in (3, 100, -5, 7):
+#         process_order(laptop, amount)
 
 
-if __name__ == "__main__":
-    main()
+# if __name__ == "__main__":
+#     main()
