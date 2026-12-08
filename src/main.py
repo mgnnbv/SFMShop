@@ -1,3 +1,6 @@
+import re
+
+
 # # ==================
 # # УРОК 1: ПЕРЕМЕННЫЕ И СТРОКИ (STR)
 # # ==================
@@ -75,21 +78,57 @@
 #     print(f'Итоговая стоимость: {round(price * (1 - discount) * quauntity, 2)} руб.')
 
 
+# # Заказ 1: с обычной скидкой
 # order_1_price = 2000.0
 # order_1_quantity = 2
 # order_1_discount = 0.15
 
+# # Заказ 2: без скидки
 # order_2_price = 3000.0
 # order_2_quantity = 1
 # order_2_discount = 0.0
 
+# # Заказ 3: с большой суммой
 # order_3_price = 5000.0
 # order_3_quantity = 3
 # order_3_discount = 0.2
 
+# print("Заказ 1:")
+# print(f'Исходная цена: {order_1_price * order_1_quantity} руб.')
+# print(f'Размер скидки: {order_1_price * order_1_quantity * order_1_discount} руб.')
+# print(f'Итоговая стоимость: {order_1_price * order_1_quantity * (1 - order_1_discount)} руб.')
+# print()
+
+# print("Заказ 2:")
+# print(f'Исходная цена: {order_2_price * order_2_quantity} руб.')
+# print(f'Размер скидки: {order_2_price * order_2_quantity * order_2_discount} руб.')
+# print(f'Итоговая стоимость: {order_2_price * order_2_quantity * (1 - order_2_discount)} руб.')
+# print()
+
+# print("Заказ 3:")
+# print(f'Исходная цена: {order_3_price * order_3_quantity} руб.')
+# print(f'Размер скидки: {order_3_price * order_3_quantity * order_3_discount} руб.')
+# print(f'Итоговая стоимость: {order_3_price * order_3_quantity * (1 - order_3_discount)} руб.')
+# print()
+
 # order_create(order_1_price, order_1_quantity, order_1_discount)
 # order_create(order_2_price, order_2_quantity, order_2_discount)
 # order_create(order_3_price, order_3_quantity, order_3_discount)
+
+
+# ==================
+# УРОК 4: СПИСКИ (LIST)
+# ==================
+
+
+# Практика: Задание 1 - Сортировка и поиск цен товаров
+# prices = [1500, 2300, 890, 4500, 1200]
+
+# prices.sort()
+
+# print(f'Отсортированные цены: {prices}')
+# print(f'Максимальная цена: {max(prices)}')
+# print(f'Минимальная цена: {min(prices)}')
 
 
 # # ==================
@@ -450,6 +489,13 @@
 
 #     def get_info(self):
 #         return f"Пользователь: {self.name}, Email: {self.email}"
+
+#     def email_authenticate(self):
+#         if not isinstance(self.email, str):
+#             return False
+
+#         pattern = r"[^@\s.]+(?:\.[^@\s.]+)*@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+"
+#         return re.fullmatch(pattern, self.email) is not None
 
 
 # class Order:
