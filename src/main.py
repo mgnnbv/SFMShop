@@ -482,20 +482,22 @@ import re
 #         return self.price * self.quantity
 
 
-# class User:
-#     def __init__(self, name, email):
-#         self.name = name
-#         self.email = email
+class User:
+    def __init__(self, name, email):
+        self.name = name
+        self.email = email
 
-#     def get_info(self):
-#         return f"Пользователь: {self.name}, Email: {self.email}"
+    def get_info(self):
+        return f"Пользователь: {self.name}, Email: {self.email}"
 
-#     def email_authenticate(self):
-#         if not isinstance(self.email, str):
-#             return False
+    def email_authenticate(self):
+        if not isinstance(self.email, str):
+            return False
 
-#         pattern = r"[^@\s.]+(?:\.[^@\s.]+)*@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+"
-#         return re.fullmatch(pattern, self.email) is not None
+        local_part = r"[^@\s.]+(?:\.[^@\s.]+)*"
+        domain_label = r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?"
+        pattern = rf"{local_part}@{domain_label}(?:\.{domain_label})+"
+        return re.fullmatch(pattern, self.email) is not None
 
 
 # class Order:
