@@ -28,14 +28,24 @@ class Product:
             return False
         return self.name == other.name and self.price == other.price
 
+    def check_stock(self, amount=1):
+        if amount < 0:
+            raise InvalidQuantityError("Количество не может быть отрицательным")
+        return self.quantity >= amount
+
+    def update_stock(self, new_quantity):
+        if new_quantity < 0:
+            raise InvalidQuantityError("Количество не может быть отрицательным")
+        self.quantity = new_quantity
+
     def sell(self, amount):
         if amount <= 0:
             raise InvalidQuantityError("Количество должно быть больше нуля")
-        if self.quantity < amount:
+        if not self.check_stock(amount):
             raise InsufficientStockError(
                 f"Товара недостаточно. На складе: {self.quantity}, требуется: {amount}"
             )
-        self.quantity = self.quantity - amount
+        self.update_stock(self.quantity - amount)
 
     def get_total_price(self):
         return self.price * self.quantity
